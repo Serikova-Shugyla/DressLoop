@@ -1,0 +1,11 @@
+﻿zone_id,city,distance_km,carrier,transit_days,fee,dropoff_point
+1,Kosshy,20,City courier,0,2000,Courier collects at the client's address
+2,Talapker,25,City courier,0,2000,Courier collects at the client's address
+3,Akmol,35,City courier,0,2500,Courier collects at the client's address
+4,Shortandy,70,City courier,0,4000,Courier collects at the client's address
+5,Ereymentau,140,Intercity courier (CDEK),1,5000,"CDEK pickup point, Ereymentau"
+6,Temirtau,200,Intercity courier (CDEK),1,6000,"CDEK pickup point, Temirtau"
+7,Stepnogorsk,200,Intercity courier (CDEK),1,6000,"CDEK pickup point, Stepnogorsk"
+8,Karaganda,220,Intercity courier (CDEK),1,6000,"CDEK pickup point, Karaganda"
+9,Shchuchinsk,230,Intercity courier (CDEK),1,6500,"CDEK pickup point, Shchuchinsk"
+10,Kokshetau,300,Intercity courier (CDEK),1,7000,"CDEK pickup point, Kokshetau"

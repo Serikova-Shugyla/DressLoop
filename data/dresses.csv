@@ -1,0 +1,69 @@
+﻿dress_id,code,name,category,size,color,purchase_price,rental_price,deposit,purchase_date,status
+1,D001,Satin gown,Evening,XS,black,120000,20000,20000,2025-09-21,active
+2,D002,Satin gown,Evening,XS,champagne,115000,23000,23000,2025-08-19,active
+3,D003,Silk slip,Evening,XS,black,90000,18000,20000,2025-06-14,active
+4,D004,Satin gown,Evening,S,champagne,90000,18000,20000,2025-10-14,active
+5,D005,Mermaid gown,Evening,S,champagne,96000,16000,20000,2025-10-02,active
+6,D006,Mermaid gown,Evening,S,emerald,105000,21000,21000,2025-07-02,active
+7,D007,Satin gown,Evening,S,champagne,152000,19000,20000,2025-07-18,active
+8,D008,Mermaid gown,Evening,S,silver,114000,19000,20000,2025-06-19,active
+9,D009,Satin gown,Evening,S,champagne,126000,18000,20000,2025-06-18,active
+10,D010,Mermaid gown,Evening,S,navy,90000,15000,20000,2025-09-22,active
+11,D011,Sequin dress,Evening,S,burgundy,160000,20000,20000,2025-10-15,active
+12,D012,Mermaid gown,Evening,S,burgundy,108000,18000,20000,2025-07-03,active
+13,D013,Silk slip,Evening,M,burgundy,184000,23000,23000,2025-08-24,active
+14,D014,Silk slip,Evening,M,emerald,120000,24000,24000,2025-06-17,active
+15,D015,Satin gown,Evening,M,silver,120000,20000,20000,2025-09-14,active
+16,D016,Sequin dress,Evening,M,champagne,112000,16000,20000,2025-08-23,active
+17,D017,Satin gown,Evening,M,burgundy,176000,22000,22000,2025-06-27,active
+18,D018,Sequin dress,Evening,M,silver,110000,22000,22000,2025-06-24,active
+19,D019,Silk slip,Evening,M,silver,192000,24000,24000,2025-08-23,active
+20,D020,Velvet midi,Evening,M,champagne,100000,20000,20000,2025-09-12,active
+21,D021,Sequin dress,Evening,M,emerald,128000,16000,20000,2025-06-07,active
+22,D022,Silk slip,Evening,L,black,144000,18000,20000,2025-09-28,active
+23,D023,Sequin dress,Evening,L,emerald,136000,17000,20000,2025-09-18,active
+24,D024,Silk slip,Evening,L,emerald,147000,21000,21000,2025-09-12,active
+25,D025,Velvet midi,Evening,L,silver,85000,17000,20000,2025-07-05,active
+26,D026,Mermaid gown,Evening,L,emerald,90000,18000,20000,2025-09-27,active
+27,D027,Silk slip,Evening,L,champagne,133000,19000,20000,2025-06-05,active
+28,D028,Mermaid gown,Evening,XL,champagne,140000,20000,20000,2025-07-23,active
+29,D029,Mermaid gown,Evening,XL,navy,125000,25000,25000,2025-09-28,active
+30,D030,Silk slip,Evening,XL,silver,168000,21000,21000,2025-09-04,active
+31,D031,Uzatu gown,Uzatu,XS,gold,285000,57000,57000,2025-07-03,active
+32,D032,Uzatu gown,Uzatu,S,white,250000,50000,50000,2025-08-20,active
+33,D033,Embroidered uzatu,Uzatu,S,white,270000,45000,45000,2025-10-04,active
+34,D034,Uzatu gown,Uzatu,S,red,282000,47000,47000,2025-10-13,active
+35,D035,Uzatu gown,Uzatu,M,gold,392000,56000,56000,2025-09-04,active
+36,D036,Uzatu gown,Uzatu,M,ivory,472000,59000,59000,2025-09-10,active
+37,D037,Camzol set,Uzatu,M,ivory,336000,48000,48000,2025-08-16,active
+38,D038,Embroidered uzatu,Uzatu,L,ivory,305000,61000,61000,2025-07-17,active
+39,D039,Camzol set,Uzatu,L,white,335000,67000,67000,2025-10-10,active
+40,D040,Uzatu gown,Uzatu,XL,red,469000,67000,67000,2025-10-12,active
+41,D041,Tulle prom dress,Prom,XS,lilac,147000,21000,21000,2025-07-20,active
+42,D042,A-line prom dress,Prom,XS,pink,144000,24000,24000,2025-07-17,active
+43,D043,Corset prom dress,Prom,S,mint,126000,18000,20000,2026-04-10,active
+44,D044,Tulle prom dress,Prom,S,blue,161000,23000,23000,2026-04-08,active
+45,D045,Corset prom dress,Prom,S,blue,168000,21000,21000,2025-10-20,active
+46,D046,Tulle prom dress,Prom,S,mint,140000,28000,28000,2025-06-13,active
+47,D047,A-line prom dress,Prom,S,mint,160000,20000,20000,2025-08-03,active
+48,D048,Tulle prom dress,Prom,S,lilac,200000,25000,25000,2026-04-03,active
+49,D049,Corset prom dress,Prom,M,blue,216000,27000,27000,2025-07-20,active
+50,D050,A-line prom dress,Prom,M,pink,120000,20000,20000,2025-06-01,active
+51,D051,Tulle prom dress,Prom,M,blue,156000,26000,26000,2026-04-04,active
+52,D052,Corset prom dress,Prom,M,blue,147000,21000,21000,2025-10-08,active
+53,D053,Corset prom dress,Prom,M,mint,208000,26000,26000,2025-07-02,active
+54,D054,A-line prom dress,Prom,L,peach,224000,28000,28000,2025-10-05,active
+55,D055,Tulle prom dress,Prom,L,lilac,144000,18000,20000,2026-04-03,active
+56,D056,A-line prom dress,Prom,L,peach,125000,25000,25000,2025-10-02,active
+57,D057,Corset prom dress,Prom,L,pink,208000,26000,26000,2026-04-04,active
+58,D058,Tulle prom dress,Prom,XL,mint,152000,19000,20000,2025-10-01,active
+59,D059,Embroidered kazakh dress,National,XS,gold,210000,35000,35000,2025-08-15,active
+60,D060,Velvet national dress,National,S,white,224000,32000,32000,2025-10-07,active
+61,D061,Velvet national dress,National,S,red,190000,38000,38000,2025-09-15,active
+62,D062,Embroidered kazakh dress,National,S,turquoise,256000,32000,32000,2025-06-07,active
+63,D063,Velvet national dress,National,M,white,168000,28000,28000,2025-08-05,active
+64,D064,Velvet national dress,National,M,white,234000,39000,39000,2025-06-13,active
+65,D065,Velvet national dress,National,M,turquoise,192000,32000,32000,2025-09-17,active
+66,D066,Camzol dress,National,L,turquoise,228000,38000,38000,2025-08-11,active
+67,D067,Velvet national dress,National,L,red,175000,25000,25000,2025-10-15,active
+68,D068,Velvet national dress,National,XL,red,259000,37000,37000,2025-10-20,active

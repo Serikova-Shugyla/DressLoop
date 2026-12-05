@@ -1,0 +1,121 @@
+﻿report_id,booking_id,severity,description,deduction
+1,881,minor,Loose beads,6000
+2,855,minor,Loose beads,6000
+3,888,minor,Broken zipper,5000
+4,4,minor,Loose beads,14000
+5,98,minor,Torn hem,14000
+6,673,minor,Torn hem,9000
+7,835,major,Torn lace,35000
+8,1211,minor,Broken zipper,11000
+9,108,minor,Torn hem,12000
+10,1240,minor,Loose beads,13000
+11,6,minor,Broken zipper,12000
+12,601,minor,Broken zipper,7000
+13,1149,major,Torn lace,40000
+14,818,minor,Torn hem,9000
+15,421,major,Burn mark,50000
+16,909,minor,Torn hem,6000
+17,92,minor,Torn hem,13000
+18,331,minor,Broken zipper,14000
+19,795,minor,Broken zipper,10000
+20,727,major,Burn mark,55000
+21,113,minor,Small stain,11000
+22,735,minor,Loose beads,8000
+23,760,major,Wine stain on skirt,50000
+24,1145,minor,Broken zipper,6000
+25,159,major,Wine stain on skirt,45000
+26,903,major,Burn mark,40000
+27,1198,minor,Broken zipper,13000
+28,187,major,Burn mark,30000
+29,254,minor,Loose beads,15000
+30,655,minor,Broken zipper,13000
+31,238,major,Burn mark,30000
+32,219,minor,Torn hem,11000
+33,540,minor,Broken zipper,8000
+34,94,minor,Broken zipper,14000
+35,125,minor,Small stain,9000
+36,211,minor,Loose beads,12000
+37,1106,minor,Broken zipper,9000
+38,21,minor,Loose beads,12000
+39,585,major,Wine stain on skirt,30000
+40,753,minor,Small stain,5000
+41,900,minor,Torn hem,9000
+42,1153,major,Wine stain on skirt,35000
+43,1202,major,Wine stain on skirt,50000
+44,912,minor,Broken zipper,5000
+45,273,minor,Torn hem,14000
+46,339,minor,Torn hem,7000
+47,893,major,Burn mark,40000
+48,46,minor,Loose beads,7000
+49,203,major,Wine stain on skirt,55000
+50,367,minor,Loose beads,7000
+51,758,minor,Loose beads,13000
+52,907,minor,Broken zipper,7000
+53,1069,minor,Torn hem,9000
+54,1258,minor,Small stain,7000
+55,359,major,Burn mark,30000
+56,43,minor,Small stain,15000
+57,1226,minor,Broken zipper,9000
+58,29,minor,Torn hem,11000
+59,815,minor,Small stain,7000
+60,45,minor,Broken zipper,7000
+61,311,major,Burn mark,35000
+62,1260,minor,Small stain,8000
+63,35,minor,Broken zipper,7000
+64,605,minor,Small stain,13000
+65,668,minor,Torn hem,14000
+66,1161,minor,Torn hem,11000
+67,376,major,Wine stain on skirt,40000
+68,1165,minor,Torn hem,14000
+69,366,minor,Loose beads,8000
+70,37,minor,Small stain,15000
+71,1115,minor,Loose beads,10000
+72,42,minor,Loose beads,10000
+73,178,minor,Small stain,13000
+74,1259,major,Torn lace,30000
+75,393,major,Wine stain on skirt,35000
+76,1287,minor,Torn hem,9000
+77,124,minor,Torn hem,14000
+78,827,minor,Loose beads,8000
+79,991,minor,Torn hem,5000
+80,947,minor,Broken zipper,10000
+81,279,minor,Loose beads,8000
+82,220,minor,Loose beads,5000
+83,767,minor,Small stain,7000
+84,952,minor,Loose beads,7000
+85,1249,minor,Broken zipper,11000
+86,1262,minor,Small stain,13000
+87,67,minor,Torn hem,14000
+88,963,major,Wine stain on skirt,40000
+89,1176,minor,Loose beads,9000
+90,111,major,Wine stain on skirt,40000
+91,223,minor,Loose beads,13000
+92,594,minor,Broken zipper,5000
+93,1205,minor,Small stain,8000
+94,191,major,Burn mark,35000
+95,933,minor,Small stain,11000
+96,925,minor,Loose beads,6000
+97,611,minor,Torn hem,10000
+98,1063,minor,Torn hem,11000
+99,260,minor,Loose beads,11000
+100,487,minor,Torn hem,6000
+101,851,minor,Broken zipper,13000
+102,998,minor,Broken zipper,8000
+103,375,minor,Broken zipper,5000
+104,534,minor,Broken zipper,13000
+105,391,minor,Torn hem,14000
+106,968,major,Wine stain on skirt,35000
+107,512,minor,Small stain,11000
+108,752,major,Torn lace,60000
+109,886,minor,Loose beads,8000
+110,296,minor,Small stain,6000
+111,1093,minor,Broken zipper,12000
+112,1045,minor,Broken zipper,11000
+113,1081,minor,Loose beads,14000
+114,1086,minor,Loose beads,14000
+115,514,minor,Broken zipper,9000
+116,568,minor,Loose beads,15000
+117,277,minor,Loose beads,7000
+118,437,minor,Broken zipper,12000
+119,610,minor,Torn hem,11000
+120,526,minor,Loose beads,8000

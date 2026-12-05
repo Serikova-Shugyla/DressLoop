@@ -1,0 +1,35 @@
+digraph ASIS {
+  graph [rankdir=TB, bgcolor=white, fontname="Helvetica", nodesep=0.25, ranksep=0.28, pad=0.2, newrank=true,
+         label="AS-IS: rental process with Instagram Direct and a paper notebook", labelloc=t, fontsize=16];
+  node [fontname="Helvetica", fontsize=10, shape=box, style="rounded", color="#444444", width=1.4, height=0.6];
+  edge [color="#444444", arrowsize=0.7, fontname="Helvetica", fontsize=9];
+  subgraph cluster_c { label="Client"; labeljust=l; color="#999999"; style=solid;
+    start [shape=circle, label="", width=0.3, height=0.3];
+    c1 [label="Write in\nInstagram Direct"];
+    c2 [label="Pick up dress,\npay in cash"];
+    c3 [label="Return dress"];
+    endok [shape=doublecircle, label="", width=0.25, height=0.25];
+    endlost [shape=doublecircle, label="", width=0.25, height=0.25, xlabel="client lost"];
+  }
+  subgraph cluster_m { label="Manager"; labeljust=l; color="#999999";
+    m1 [label="Search notebook\nand photos", style="rounded,filled", fillcolor="#fbe3ea"];
+    g1 [shape=diamond, label="X", width=0.45, height=0.45, xlabel="dress free?"];
+    m2 [label="Write name\nin notebook\n(often no prepayment)", style="rounded,filled", fillcolor="#fbe3ea"];
+    m3 [label="Find dress\non the rack"];
+    g2 [shape=diamond, label="X", width=0.45, height=0.45, xlabel="dress clean\nand on rack?"];
+    m4 [label="Substitute dress\nwith discount or\nurgent cleaning", style="rounded,filled", fillcolor="#fbe3ea"];
+    m5 [label="Check dress\nby eye"];
+  }
+  subgraph cluster_d { label="Dry cleaner"; labeljust=l; color="#999999";
+    d1 [label="Clean dress\n(1-4 days,\nno fixed deadline)", style="rounded,filled", fillcolor="#fbe3ea"];
+  }
+  start -> c1 -> m1 -> g1;
+  g1 -> m2 [label="yes"];
+  g1 -> endlost [label="no"];
+  m2 -> m3 -> g2;
+  g2 -> c2 [label="yes"];
+  g2 -> m4 [label="no"];
+  m4 -> c2;
+  c2 -> c3 -> m5 -> d1;
+  d1 -> endok;
+}

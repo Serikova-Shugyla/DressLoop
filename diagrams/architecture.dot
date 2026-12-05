@@ -1,0 +1,42 @@
+digraph ARCH {
+  graph [rankdir=LR, bgcolor=white, fontname="Helvetica", nodesep=0.35, ranksep=0.8, pad=0.25, compound=true, newrank=true,
+         label="DressLoop system architecture", labelloc=t, fontsize=18];
+  node [fontname="Helvetica", fontsize=11, shape=box, style="rounded", color="#444444"];
+  edge [color="#444444", fontname="Helvetica", fontsize=9, arrowsize=0.7];
+  subgraph cluster_users { label="Staff users (browser on laptop / phone)"; color="#999999";
+    owner [label="Owner\n(dashboard, forecast)"];
+    mgr [label="Managers (2)\n(booking, pickup, return,\ncourier dispatch)"];
+    cleaner [label="Dry cleaner partner\n(cleaning status)"];
+  }
+  subgraph cluster_cloud { label="Cloud: Streamlit Community Cloud (pilot), VPS PS Cloud / Hoster.kz (production)"; color="#999999";
+    subgraph cluster_app { label="DressLoop web app (Python, Streamlit)"; color="#d98fa6"; style="rounded";
+      node [style="rounded,filled", fillcolor="#fbe3ea"];
+      a1 [label="Availability\nand booking"];
+      a2 [label="Pickup\nand return"];
+      a6 [label="Regional delivery\nand return guide"];
+      a3 [label="Dry cleaning\nboard"];
+      a4 [label="Dashboard\n(BI, KPIs)"];
+      a5 [label="AI forecast\n(scikit-learn)"];
+    }
+    db [label="Database\nSQLite (prototype)\nPostgreSQL (production)\n9 tables + view", shape=cylinder];
+    bk [label="Daily backup", shape=cylinder];
+  }
+  subgraph cluster_ext { label="External services via APIs (phase 2)"; color="#999999"; style=dashed;
+    wa [label="WhatsApp Business API\nconfirmations, return guide,\nreminders"];
+    kaspi [label="Kaspi Pay\nprepayment link / QR"];
+    cdek [label="Courier API (CDEK)\ndelivery orders, tracking"];
+    ig [label="Instagram\nlink to booking form"];
+  }
+  client [label="Clients in Astana\nand nearby towns", shape=box, style="rounded,filled", fillcolor="#f4f4f4"];
+  owner -> a4 [lhead=cluster_app];
+  mgr -> a1 [lhead=cluster_app];
+  cleaner -> a3 [lhead=cluster_app];
+  a3 -> db [ltail=cluster_app, label="SQL"];
+  db -> bk [style=dashed];
+  a6 -> wa [ltail=cluster_app, style=dashed, label="HTTPS / REST"];
+  a6 -> kaspi [ltail=cluster_app, style=dashed];
+  a6 -> cdek [ltail=cluster_app, style=dashed];
+  a1 -> ig [ltail=cluster_app, style=dashed, arrowtail=normal, arrowhead=none, dir=both, label="clients come from"];
+  wa -> client [style=dashed]; kaspi -> client [style=dashed]; cdek -> client [style=dashed, label="dress"];
+  {rank=same; db; wa;}
+}

@@ -1,0 +1,40 @@
+digraph TOBE {
+  graph [rankdir=TB, bgcolor=white, fontname="Helvetica", nodesep=0.25, ranksep=0.28, pad=0.2, newrank=true,
+         label="TO-BE: rental process with DressLoop (pink = automated by the system)", labelloc=t, fontsize=16];
+  node [fontname="Helvetica", fontsize=10, shape=box, style="rounded", color="#444444", width=1.4, height=0.6];
+  edge [color="#444444", arrowsize=0.7, fontname="Helvetica", fontsize=9];
+  subgraph cluster_c { label="Client"; labeljust=l; color="#999999";
+    start [shape=circle, label="", width=0.3, height=0.3];
+    c1 [label="Send event date\nand size"];
+    c2 [label="Pay 50%\nprepayment (Kaspi)"];
+    c3 [label="Pick up dress,\npay rest + deposit"];
+    c4 [label="Return dress"];
+    endlost [shape=doublecircle, label="", width=0.25, height=0.25, xlabel="request recorded"];
+  }
+  subgraph cluster_m { label="Manager"; labeljust=l; color="#999999";
+    m1 [label="Enter category,\nsize, date"];
+    m2 [label="Offer other size\nor record lost request"];
+    m3 [label="Confirm booking"];
+    m4 [label="Condition check,\ndeduction if damage"];
+  }
+  subgraph cluster_s { label="DressLoop system"; labeljust=l; color="#999999";
+    s1 [label="Show free dresses\n(pickup ... return\n+ 3 days cleaning)", style="rounded,filled", fillcolor="#fbe3ea"];
+    g1 [shape=diamond, label="X", width=0.45, height=0.45, xlabel="any dress\nfree?"];
+    s2 [label="Re-check and save\nbooking, send\nconfirmation", style="rounded,filled", fillcolor="#fbe3ea"];
+    s3 [label="Create cleaning job,\ndue = return + 3 days", style="rounded,filled", fillcolor="#fbe3ea"];
+    g2 [shape=diamond, label="X", width=0.45, height=0.45, xlabel="next pickup\nbefore due?"];
+    s4 [label="Alert: order\nexpress cleaning", style="rounded,filled", fillcolor="#fbe3ea"];
+  }
+  subgraph cluster_d { label="Dry cleaner"; labeljust=l; color="#999999";
+    d1 [label="Clean dress\nby due date"];
+    d2 [label="Mark clean -\nback in stock"];
+    endok [shape=doublecircle, label="", width=0.25, height=0.25];
+  }
+  start -> c1 -> m1 -> s1 -> g1;
+  g1 -> m2 [label="no"]; m2 -> endlost;
+  g1 -> c2 [label="yes"];
+  c2 -> m3 -> s2 -> c3 -> c4 -> m4 -> s3 -> g2;
+  g2 -> s4 [label="yes"]; s4 -> d1;
+  g2 -> d1 [label="no"];
+  d1 -> d2 -> endok;
+}

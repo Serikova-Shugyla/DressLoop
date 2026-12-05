@@ -1,0 +1,23 @@
+digraph VC {
+  graph [rankdir=TB, bgcolor=white, fontname="Helvetica", nodesep=0.15, ranksep=0.25, pad=0.2,
+         label="Value chain of the dress rental - where DressLoop creates advantage (pink = IS impact)", labelloc=t, fontsize=16];
+  node [shape=box, style="filled", fillcolor=white, color="#555555", fontname="Helvetica", fontsize=11, width=2.3, height=0.9];
+  edge [style=invis];
+  subgraph cluster_s { label="Support activities"; fontsize=12; color="#bbbbbb"; style=rounded;
+    s1 [label="Firm infrastructure\nOwner decides by feeling ->\ndashboard with KPIs", fillcolor="#fbe3ea", width=4.85];
+    s2 [label="Human resources\n3 people, one notebook ->\nsame rules for every manager", width=4.85];
+    s3 [label="Technology\nInstagram + notebook ->\nDressLoop web app + database", fillcolor="#fbe3ea", width=4.85];
+    s4 [label="Procurement\nDresses bought by taste ->\nbuy by lost demand and payback", fillcolor="#fbe3ea", width=4.85];
+    {rank=same; s1 -> s2;} {rank=same; s3 -> s4;}
+    s1 -> s3; s2 -> s4;
+  }
+  subgraph cluster_p { label="Primary activities"; fontsize=12; color="#bbbbbb"; style=rounded;
+    p1 [label="Inbound logistics\nReturns from showroom\nand towns (return guide),\ncondition check, cleaning", fillcolor="#fbe3ea"];
+    p2 [label="Operations\nAvailability check,\nfitting, booking\nwith cleaning buffer", fillcolor="#fbe3ea"];
+    p3 [label="Outbound logistics\nPickup on time, courier\nto nearby towns\nwith tracking", fillcolor="#fbe3ea"];
+    p4 [label="Marketing and sales\nInstagram, WhatsApp,\nprepayment,\nno lost requests", fillcolor="#fbe3ea"];
+    p5 [label="Service\nReturn reminders,\nrepeat clients", fillcolor="#fbe3ea"];
+    {rank=same; p1 -> p2 -> p3 -> p4 -> p5;}
+  }
+  s3 -> p2; s4 -> p4;
+}
