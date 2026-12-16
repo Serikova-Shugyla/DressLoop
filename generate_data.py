@@ -400,6 +400,9 @@ def main():
                          random.randrange(30000, 60001, 5000)))
 
     add_regional(cur)
+    # the date the data was simulated for; the app moves all dates forward to the real today at start
+    cur.execute("CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+    cur.execute("INSERT OR REPLACE INTO meta VALUES('data_today', ?)", (TODAY.isoformat(),))
     con.commit()
     for t in ["staff", "customers", "dresses", "bookings", "cleaning_jobs", "damage_reports", "lost_requests",
               "delivery_zones", "shipments"]:
