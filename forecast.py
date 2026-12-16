@@ -2,7 +2,8 @@
 AI proof of concept: weekly demand forecast for the dress rental.
 
 Data:    all rental requests per week = bookings + lost requests (by request date),
-         December 2025 - November 2026, from dressloop.db
+         the last 52 full weeks before today, from dressloop.db (new web and showroom
+         orders are included automatically, so the model is retrained on live data)
 Method:  supervised machine learning - linear regression (scikit-learn).
          Features: requests last week, average of last 4 weeks, prom season flag,
          toi season flag (June - September), December flag (corporate parties).
@@ -13,7 +14,7 @@ Run: python forecast.py  -> prints results and saves forecast.png
 """
 import os
 import sqlite3
-from datetime import timedelta
+from datetime import date, timedelta
 
 import numpy as np
 import pandas as pd
@@ -25,7 +26,22 @@ TEST_WEEKS = 12
 FEATURES = ["lag1", "ma4", "prom", "toi", "december"]
 
 
+def data_shift(db_path=DB_PATH):
+    """Days the demo data was moved forward (see dressloop_final.roll_dates); 0 for real data."""
+    con = sqlite3.connect(db_path)
+    try:
+        row = con.execute("SELECT value FROM meta WHERE key='shift_days'").fetchone()
+        return int(row[0]) if row else 0
+    except sqlite3.OperationalError:
+        return 0
+    finally:
+        con.close()
+
+
 def load_weekly(db_path=DB_PATH):
+    """Requests per 7-day period. Periods end on the same weekday as the original data calendar,
+    so moving the demo data forward does not cut weeks in a different place."""
+    shift = data_shift(db_path)
     con = sqlite3.connect(db_path)
     df = pd.read_sql_query(
         """SELECT created_at AS day FROM bookings
@@ -33,12 +49,21 @@ def load_weekly(db_path=DB_PATH):
            SELECT request_date AS day FROM lost_requests""", con, parse_dates=["day"])
     con.close()
     df["n"] = 1
-    weekly = df.set_index("day")["n"].resample("W-SUN").sum()
-    weekly = weekly[(weekly.index >= "2025-12-07") & (weekly.index <= "2026-11-29")]
+    end_wd = (6 + shift) % 7                                   # 6 = Sunday when there is no shift
+    rule = "W-" + ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"][end_wd]
+    weekly = df.set_index("day")["n"].resample(rule).sum()
+    t = date.today()
+    last_end = t - timedelta(days=((t.weekday() - end_wd) % 7) or 7)   # last full period before today
+    first = last_end - timedelta(weeks=51)
+    weekly = weekly[(weekly.index >= pd.Timestamp(first)) & (weekly.index <= pd.Timestamp(last_end))]
     return weekly.rename("requests").to_frame()
 
 
+SHIFT = 0   # set in run(): season flags use the original calendar of the demo data
+
+
 def flags(d):
+    d = d - timedelta(days=SHIFT)
     prom = 1 if (d.month == 4 and d.day >= 15) or d.month == 5 or (d.month == 6 and d.day <= 28) else 0
     toi = 1 if d.month in (6, 7, 8, 9) else 0
     dec = 1 if d.month == 12 else 0
@@ -56,16 +81,19 @@ def add_features(df):
 
 def mape(actual, pred):
     a, p = np.array(actual, float), np.array(pred, float)
-    return float(np.mean(np.abs(a - p) / a) * 100)
+    m = a > 0                                                  # skip weeks with zero requests
+    return float(np.mean(np.abs(a[m] - p[m]) / a[m]) * 100)
 
 
 def run(db_path=DB_PATH, horizon=4):
+    global SHIFT
+    SHIFT = data_shift(db_path)
     weekly = load_weekly(db_path)
     data = add_features(weekly)
     train, test = data.iloc[:-TEST_WEEKS], data.iloc[-TEST_WEEKS:].copy()
 
     model = LinearRegression().fit(train[FEATURES], train["requests"])
-    test["naive"] = test["lag1"]
+    test["naive"] = test["lag1"]  # baseline 1
     test["moving_avg"] = test["ma4"].round(1)
     test["regression"] = model.predict(test[FEATURES]).round(0)
 
@@ -89,6 +117,12 @@ def run(db_path=DB_PATH, horizon=4):
         history.append(y)
     coefs = {k: round(float(v), 2) for k, v in zip(FEATURES, model_all.coef_)}
     return weekly, test, results, pd.DataFrame(rows), coefs
+
+
+def next_weeks_total(db_path=DB_PATH, horizon=4):
+    """Forecast of all rental requests for the next `horizon` weeks (used by the reorder suggestion)."""
+    _, _, _, future, _ = run(db_path, horizon)
+    return int(future["forecast_requests"].sum())
 
 
 if __name__ == "__main__":
